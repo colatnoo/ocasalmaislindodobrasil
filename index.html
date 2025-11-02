@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nosso Recomeço 💜</title>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Raleway:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --roxo-claro: #d7c3ff;
+      --roxo-medio: #b78cff;
+      --branco: #ffffff;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Raleway', sans-serif;
+      background: linear-gradient(to bottom, var(--roxo-claro), var(--branco));
+      color: #333;
+      text-align: center;
+      overflow-x: hidden;
+    }
+
+    h1 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 3rem;
+      color: var(--roxo-medio);
+      margin-top: 30px;
+    }
+
+    /* contador */
+    #contador {
+      font-size: 1.3rem;
+      margin-bottom: 15px;
+      font-weight: 600;
+    }
+
+    /* player de música */
+    .player {
+      margin: 20px 0;
+    }
+    .player button {
+      background: var(--roxo-medio);
+      color: var(--branco);
+      border: none;
+      padding: 10px 15px;
+      border-radius: 25px;
+      margin: 0 5px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: background 0.3s;
+    }
+    .player button:hover {
+      background: #9b6eff;
+    }
+
+    /* carrossel polaroid */
+    .carrossel {
+      display: flex;
+      overflow-x: auto;
+      gap: 15px;
+      padding: 20px;
+      scroll-snap-type: x mandatory;
+    }
+    .foto {
+      flex: 0 0 auto;
+      scroll-snap-align: center;
+      background: var(--branco);
+      border: 5px solid #fff;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      border-radius: 10px;
+      width: 250px;
+      height: 300px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform: rotate(calc(-5deg + 10deg * var(--r)));
+      transition: transform 0.3s;
+    }
+    .foto:hover {
+      transform: scale(1.05);
+    }
+    .foto img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 5px;
+    }
+
+    /* jogo dos corações */
+    .game {
+      margin: 60px 0;
+      position: relative;
+      height: 200px;
+    }
+    .game p {
+      font-size: 1.2rem;
+      margin-bottom: 10px;
+    }
+    .heart {
+      position: absolute;
+      color: #ff4da6;
+      font-size: 24px;
+      animation: flutuar 4s linear infinite;
+    }
+    @keyframes flutuar {
+      0% { transform: translateY(0) scale(1); opacity: 1; }
+      100% { transform: translateY(-200px) scale(1.5); opacity: 0; }
+    }
+
+    /* mural de recados */
+    .recados {
+      background: #fff;
+      padding: 25px;
+      border-radius: 15px;
+      width: 90%;
+      max-width: 400px;
+      margin: 40px auto;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+    }
+    .recados input, .recados textarea {
+      width: 100%;
+      padding: 8px;
+      margin: 8px 0;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-family: 'Raleway', sans-serif;
+    }
+    .recados button {
+      background: var(--roxo-medio);
+      color: #fff;
+      border: none;
+      padding: 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      width: 100%;
+    }
+
+    .mensagens {
+      margin-top: 15px;
+      text-align: left;
+    }
+    .mensagem {
+      background: var(--roxo-claro);
+      border-radius: 10px;
+      padding: 10px;
+      margin-bottom: 8px;
+      font-size: 0.9rem;
+    }
+
+    footer {
+      font-family: 'Great Vibes', cursive;
+      font-size: 1.3rem;
+      color: #4b206e;
+      padding: 40px 15px;
+      line-height: 1.6;
+    }
+    footer p:last-child {
+      font-size: 0.9rem;
+      font-family: 'Raleway', sans-serif;
+      margin-top: 10px;
+    }
+
+  </style>
+</head>
+<body>
+
+  <h1>Nosso Recomeço 💜</h1>
+  <div id="contador"></div>
+
+  <div class="player">
+    <audio id="musica" src="bestpart.mp3"></audio><br>
+    <button onclick="tocar()">Play</button>
+    <button onclick="pausar()">Pause</button>
+    <button onclick="retomar()">Retomar</button>
+  </div>
+
+  <div class="carrossel">
+    <div class="foto" style="--r:0;"><img src="foto1.jpg" alt="foto1"></div>
+    <div class="foto" style="--r:1;"><img src="foto2.jpg" alt="foto2"></div>
+    <div class="foto" style="--r:2;"><img src="foto3.jpg" alt="foto3"></div>
+    <div class="foto" style="--r:3;"><img src="foto4.jpg" alt="foto4"></div>
+    <div class="foto" style="--r:4;"><img src="foto5.jpg" alt="foto5"></div>
+    <div class="foto" style="--r:5;"><img src="foto6.jpg" alt="foto6"></div>
+    <div class="foto" style="--r:6;"><img src="foto7.jpg" alt="foto7"></div>
+    <div class="foto" style="--r:7;"><img src="foto8.jpg" alt="foto8"></div>
+    <div class="foto" style="--r:8;"><img src="foto9.jpg" alt="foto9"></div>
+    <div class="foto" style="--r:9;"><img src="foto10.jpg" alt="foto10"></div>
+  </div>
+
+  <div class="game">
+    <p>Toque na tela e veja nosso amor crescer 💜</p>
+  </div>
+
+  <div class="recados">
+    <h2>Cantinho de Recados 💌</h2>
+    <div id="login-area">
+      <input type="text" id="usuario" placeholder="Usuário">
+      <input type="password" id="senha" placeholder="Senha">
+      <button onclick="login()">Entrar</button>
+    </div>
+    <div id="recado-area" style="display:none;">
+      <textarea id="textoRecado" placeholder="Escreva seu recado..."></textarea>
+      <button onclick="enviarRecado()">Enviar</button>
+      <div class="mensagens" id="mensagens"></div>
+    </div>
+  </div>
+
+  <footer>
+    <p>eu sempre vou lutar por nosso amor, vou te amar nas alegrias e nas adversidades, nunca deixarei de te amar, mesmo que estejamos brigados sérios.</p>
+    <p>Eu já chorei de saudades de você quando terminamos, você realmente é muito especial para mim, eu queria estar com você em vários momentos. obrigado por ter dado mais uma chance para o nosso amor, eu te amo infinitamente meu bem</p>
+    <p>com amor, Nattan.</p>
+  </footer>
+
+  <script>
+    // contador
+    const dataInicio = new Date('2025-10-04T00:00:00');
+    function atualizarContador() {
+      const agora = new Date();
+      const diff = agora - dataInicio;
+      const dias = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const horas = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const minutos = Math.floor((diff / (1000 * 60)) % 60);
+      const segundos = Math.floor((diff / 1000) % 60);
+      document.getElementById('contador').textContent =
+        `${dias} dias, ${horas}h ${minutos}m ${segundos}s juntos 💜`;
+    }
+    setInterval(atualizarContador, 1000);
+    atualizarContador();
+
+    // música
+    const musica = document.getElementById('musica');
+    function tocar() { musica.play(); }
+    function pausar() { musica.pause(); }
+    function retomar() { musica.currentTime = 0; musica.play(); }
+
+    // jogo dos corações
+    const game = document.querySelector('.game');
+    game.addEventListener('click', (e) => {
+      const heart = document.createElement('span');
+      heart.textContent = '💜';
+      heart.classList.add('heart');
+      heart.style.left = e.offsetX + 'px';
+      heart.style.top = e.offsetY + 'px';
+      heart.style.fontSize = (20 + Math.random() * 20) + 'px';
+      game.appendChild(heart);
+      setTimeout(() => heart.remove(), 4000);
+    });
+
+    // recados
+    function login() {
+      const user = document.getElementById('usuario').value.trim();
+      const pass = document.getElementById('senha').value.trim();
+      if (
+        (user === 'Nattan' && pass === '0410') ||
+        (user === 'Riquele' && pass === '0410')
+      ) {
+        document.getElementById('login-area').style.display = 'none';
+        document.getElementById('recado-area').style.display = 'block';
+      } else {
+        alert('Usuário ou senha incorretos 💜');
+      }
+    }
+
+    function enviarRecado() {
+      const texto = document.getElementById('textoRecado').value.trim();
+      if (!texto) return;
+      const div = document.createElement('div');
+      div.className = 'mensagem';
+      div.textContent = texto;
+      document.getElementById('mensagens').prepend(div);
+      document.getElementById('textoRecado').value = '';
+    }
+  </script>
+
+</body>
+</html>
